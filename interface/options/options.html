@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Udvabon Cookie — Options</title>
+    <link rel="stylesheet" href="../../styles/tokens.css" />
+    <link rel="stylesheet" href="../../styles/options.css" />
+    <script type="module" src="options.js"></script>
+  </head>
+  <body>
+    <main class="options-shell">
+      <header class="options-header">
+        <div class="options-brand">
+          <img class="options-logo" src="../../icons/icon-128.png" alt="Udvabon Cookie" />
+          <div>
+            <h1 class="options-title">Udvabon Cookie</h1>
+            <p class="options-subtitle">Preferences &amp; Browser-Wide Cookie Management</p>
+          </div>
+        </div>
+        <span class="options-version" id="options-version">v1.0.0</span>
+      </header>
+
+      <section class="card">
+        <h2 class="card-title">General &amp; Appearance</h2>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <label class="setting-label" for="opt-theme">Theme</label>
+            <span class="setting-hint">Choose Dark, Light, or follow your system preference automatically.</span>
+          </div>
+          <div class="setting-control">
+            <select class="select" id="opt-theme">
+              <option value="dark">Dark</option>
+              <option value="light">Light</option>
+              <option value="auto">Auto (System)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <label class="setting-label" for="opt-advanced">Show Advanced Fields by Default</label>
+            <span class="setting-hint">Automatically expand domain, path, expiration, SameSite, and flag controls on every cookie.</span>
+          </div>
+          <div class="setting-control">
+            <label class="switch">
+              <input type="checkbox" id="opt-advanced" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <label class="setting-label" for="opt-animations">Enable Animations</label>
+            <span class="setting-hint">Smoothly animate expanding cookie cards, views, and notifications.</span>
+          </div>
+          <div class="setting-control">
+            <label class="switch">
+              <input type="checkbox" id="opt-animations" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <label class="setting-label" for="opt-button-bar-top">Place Action Bar on Top</label>
+            <span class="setting-hint">Move Add, Import, Export, and Delete All buttons directly under the header.</span>
+          </div>
+          <div class="setting-control">
+            <label class="switch">
+              <input type="checkbox" id="opt-button-bar-top" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <label class="setting-label" for="opt-devtools">Enable DevTools Panel</label>
+            <span class="setting-hint">Add an "Udvabon Cookie" tab inside Chrome DevTools. Reopen DevTools after toggling.</span>
+          </div>
+          <div class="setting-control">
+            <label class="switch">
+              <input type="checkbox" id="opt-devtools" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Display &amp; Export</h2>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <label class="setting-label" for="opt-export-format">Default Export Format</label>
+            <span class="setting-hint">Choose whether Export asks every time or immediately copies a preferred format.</span>
+          </div>
+          <div class="setting-control">
+            <select class="select" id="opt-export-format">
+              <option value="ask">Ask every time</option>
+              <option value="json">JSON</option>
+              <option value="headerstring">Header String</option>
+              <option value="netscape">Netscape</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <label class="setting-label" for="opt-extra-info">Extra Info Beside Cookie Name</label>
+            <span class="setting-hint">Show one extra attribute on each collapsed cookie row for faster scanning.</span>
+          </div>
+          <div class="setting-control">
+            <select class="select" id="opt-extra-info">
+              <option value="nothing">Nothing</option>
+              <option value="value">Value</option>
+              <option value="domain">Domain</option>
+              <option value="path">Path</option>
+              <option value="expiration">Expiration</option>
+              <option value="samesite">SameSite</option>
+              <option value="hostonly">Host Only</option>
+              <option value="session">Session</option>
+              <option value="secure">Secure</option>
+              <option value="httponly">HttpOnly</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">All Browser Cookies</h2>
+        <p class="card-desc">Browser-wide operations apply across every website.</p>
+
+        <div class="warning-banner">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"></path>
+            <path d="M12 9v4m0 4h.01"></path>
+          </svg>
+          <div>
+            <strong>Be careful!</strong> Exported cookies grant access to active login sessions. Never share browser-wide exports with anyone you do not trust.
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-label">Export All Cookies</span>
+            <span class="setting-hint">Copies cookies from every site to your clipboard. Header string is omitted for multi-site exports.</span>
+          </div>
+          <div class="btn-group">
+            <button class="btn" id="btn-export-all-json" type="button">As JSON</button>
+            <button class="btn" id="btn-export-all-netscape" type="button">As Netscape</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-label">Delete All Cookies</span>
+            <span class="setting-hint">Permanently removes every cookie stored in this browser profile. This action cannot be undone.</span>
+          </div>
+          <div class="setting-control">
+            <button class="btn btn-danger" id="btn-delete-all-browser" type="button">Delete All</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">About Udvabon Cookie</h2>
+        <div class="about-grid">
+          <span class="about-badge">100% Local &amp; Offline</span>
+          <span class="about-badge">Zero Ads</span>
+          <span class="about-badge">Zero Tracking</span>
+          <span class="about-badge">Manifest V3</span>
+        </div>
+        <p class="about-text">
+          Udvabon Cookie runs entirely on your device with no external requests, telemetry, or sponsorships.
+          Your cookies never leave your browser unless you explicitly export them.
+        </p>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
